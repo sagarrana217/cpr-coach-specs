@@ -1,0 +1,124 @@
+{
+  "step": "plan",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Signed out (is_authorized=false): AI-generated models (SPECS text-to-3D), generated images, and RSG tokens are unavailable until sign-in; all meshes on offline backends (carried from plan-assets).",
+    "No BackgroundMusic: training utility; the 110 BPM BeatClick is the only rhythmic audio (carried from plan-assets).",
+    "Layout is floor-relative, not the default z=-110 viewport band: brief places content on the floor ~70 cm ahead. All positions are WORLD cm with camera start at eye level (0,0,0) and floor at y=-155 (exposed as floorY @input on CprCoachMain so the stage root can be shifted if preview floor differs).",
+    "Timing judgement rule (brief leaves it open): pinch interval vs beat interval; interval < beat*(1-tol) => 'slower' (user is too fast), > beat*(1+tol) => 'faster', else 'on beat'; first pinch of a set judged by phase distance to nearest beat."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "clean, simple, realistic training-aid look, smooth low-detail forms",
+    "palette": "light and bright only (additive display) - pale warm grey, soft white, light mint green accents, pale sky blue; no black or dark tones",
+    "mood": "calm, focused, instructional"
+  },
+  "assets": [
+    { "type": "mesh", "name": "CprMannequin", "description": "life-size adult CPR training manikin lying on its back, arms straight at its sides, legs together; smooth featureless head tilted slightly back, simple torso with a flat chest plate, pale grey-white plastic body, obvious stand-in dummy", "animate": "no", "rest": "flat_on_surface", "target_size_cm": { "x": 170, "y": 22, "z": 46 } },
+    { "type": "mesh", "name": "TrainingMat", "description": "a flat rectangular foam exercise mat lying face-up, soft pale blue surface with a thin light-grey rim and rounded corners, very low and thin", "animate": "no", "rest": "flat_on_surface", "target_size_cm": { "x": 195, "y": 1, "z": 80 } },
+    { "type": "mesh", "name": "HandTarget", "description": "a flat round glowing disc lying face-up, light mint green with a brighter centre dot and a soft emissive rim, marking where the heel of the hand goes", "animate": "no", "rest": "flat_on_surface", "target_size_cm": { "x": 8, "y": 0.3, "z": 8 } },
+    { "type": "mesh", "name": "BeatRing", "description": "a flat thin ring tile lying face-up with an open centre hole, light mint green emissive band about 1 cm wide, scaled by script from 10 to 16 cm each beat", "animate": "no", "rest": "flat_on_surface", "target_size_cm": { "x": 10, "y": 0.2, "z": 10 } },
+    { "type": "mesh", "name": "ChestPadOutline", "description": "a flat thin rectangular outline frame lying face-up with rounded corners and an open centre, faint pale white line about 0.6 cm wide, marking the chest press zone", "animate": "no", "rest": "flat_on_surface", "target_size_cm": { "x": 22, "y": 0.2, "z": 18 } },
+    { "type": "sfx", "name": "BeatClick", "description": "soft short metronome tick, rounded woodblock-like click, ~40 ms, gentle attack, plays once per beat at 110 BPM without fatigue" },
+    { "type": "sfx", "name": "AttentionChime", "description": "clear two-note rising bell chime, ~0.8 s, bright but calm, signals the breaths step or swap-rescuers prompt" },
+    { "type": "sfx", "name": "ButtonClick", "description": "short crisp soft UI confirm click for step-card buttons" },
+    { "type": "icon", "name": "play_arrow", "description": "Start button" },
+    { "type": "icon", "name": "call", "description": "I've called for help button" },
+    { "type": "icon", "name": "air", "description": "Breaths done button" },
+    { "type": "icon", "name": "swap_horiz", "description": "Swap rescuers / Continue button" },
+    { "type": "icon", "name": "restart_alt", "description": "Reset button" },
+    { "type": "icon", "name": "timer", "description": "2-minute rescuer cycle timer" },
+    { "type": "ui", "name": "CprCoachUI", "description": "Step card next to the mannequin's head, compression HUD above the chest, and the chest-pad pinch target. Light text and outlines only.", "elements": [
+      { "element": "dialog", "name": "stepCard", "description": "~25 cm wide always-visible card beside the head showing one step at a time: title, short body text, one big primary button, small Reset button. Start step shows the training disclaimer.", "labels": ["CPR Coach", "Check response and call emergency services", "Give 2 breaths", "Swap rescuers now", "Push hard and fast in the centre of the chest", "Practice aid for mannequin training only, not medical guidance. Adult guideline: 100-120 per minute, 30 compressions to 2 breaths.", "Start", "I've called for help", "Breaths done", "Continue", "Reset"], "container": "frame" },
+      { "element": "hud-panel", "name": "compressionHud", "description": "Frameless HUD ~12 cm above the chest, tilted to face the user: large count, small cycle timer with timer icon, and a feedback line that flashes for ~0.5 s then fades. Hidden outside compressions.", "labels": ["30 / 30", "1:59", "on beat", "faster", "slower"], "container": "none" },
+      { "element": "button", "name": "chestPadButton", "description": "22 x 18 cm nearly invisible pinch target lying over the chest with a faint outline; each pinch = one compression; highlights on hover. Hidden outside compressions.", "labels": [], "container": "frame" }
+    ]}
+  ],
+  "spatial_layout": [
+    { "name": "CprStage", "frame": "world, scene root", "position_cm": { "x": 0, "y": 0, "z": 0 }, "size_cm": { "x": 0, "y": 0, "z": 0 }, "note": "empty root at scene root carrying CprCoachMain; children use world==local; floorY @input (default -155) offsets floor content" },
+    { "name": "TrainingMat", "frame": "world", "position_cm": { "x": 35, "y": -155, "z": -70 }, "size_cm": { "x": 195, "y": 1, "z": 80 }, "note": "grounded origin at base; top face y=-154; long axis along X; spans x -62.5..132.5, z -110..-30" },
+    { "name": "CprMannequin", "frame": "world", "position_cm": { "x": 35, "y": -154, "z": -70 }, "size_cm": { "x": 170, "y": 22, "z": 46 }, "relation": "on TrainingMat (170x46 < 195x80 ok)", "note": "head toward -X (user's left): head end x=-50, feet x=+120; lower sternum at x=0 (35 cm head-ward of centre); chest top ~y=-134. TODO: verify with aabb_cm" },
+    { "name": "ChestPadOutline", "frame": "world", "position_cm": { "x": 0, "y": -133.6, "z": -70 }, "size_cm": { "x": 22, "y": 0.2, "z": 18 }, "relation": "on CprMannequin chest", "note": "under ChestPadRoot; hidden outside compressions" },
+    { "name": "HandTarget", "frame": "world", "position_cm": { "x": 0, "y": -133.4, "z": -70 }, "size_cm": { "x": 8, "y": 0.3, "z": 8 }, "relation": "on CprMannequin lower sternum, inside ChestPadOutline", "note": "under CompressionVisuals root; hidden outside compressions" },
+    { "name": "BeatRing", "frame": "world", "position_cm": { "x": 0, "y": -133.2, "z": -70 }, "size_cm": { "x": 16, "y": 0.2, "z": 16 }, "relation": "concentric with HandTarget", "note": "authored at 10 cm, script scales 1.0..1.6 per beat; max 16 cm < 18 cm pad depth" },
+    { "name": "ChestPadRoot", "frame": "world", "position_cm": { "x": 0, "y": -132.4, "z": -70 }, "size_cm": { "x": 22, "y": 18, "z": 1 }, "rotation_deg": { "x": -90, "y": 0, "z": 0 }, "note": "UIKit button (Interactable + collider) lying flat face-up, ~1 cm above ring; carries CprCoachChestPadUI" },
+    { "name": "CompressionHudRoot", "frame": "world", "position_cm": { "x": 0, "y": -121, "z": -70 }, "size_cm": { "x": 20, "y": 12, "z": 1 }, "rotation_deg": { "x": -60, "y": 0, "z": 0 }, "relation": "near chest, 11 cm above ChestPadRoot (no z-fight)", "note": "frameless HUD tilted to face the eye-level camera; carries CprCoachCompressionHudUI" },
+    { "name": "StepCardRoot", "frame": "world", "position_cm": { "x": -62, "y": -112, "z": -55 }, "size_cm": { "x": 33, "y": 26, "z": 1 }, "rotation_deg": { "x": -50, "y": 48, "z": 0 }, "relation": "near mannequin head (user's left), far from chest HUD (~62 cm)", "note": "25 cm inner + 2x4 cm frame margin; bottom edge ~y=-125, above head top (-132); faces camera (bootstrap may lookAt camera start); carries CprCoachStepCardUI" },
+    { "name": "AudioRoot", "frame": "world", "position_cm": { "x": 0, "y": -125, "z": -70 }, "size_cm": { "x": 0, "y": 0, "z": 0 }, "note": "three AudioComponents (BeatClick, AttentionChime, ButtonClick); carries CprCoachAudioController" }
+  ],
+  "script_plan": {
+    "files": [
+      "Assets/Scripts/CprCoachMain.ts",
+      "Assets/Scripts/CprCoachState.ts",
+      "Assets/Scripts/CprCoachBeatController.ts",
+      "Assets/Scripts/CprCoachAudioController.ts",
+      "Assets/Scripts/CprCoachSceneContracts.ts",
+      "Assets/Scripts/CprCoachStepCardUI.ts",
+      "Assets/Scripts/CprCoachCompressionHudUI.ts",
+      "Assets/Scripts/CprCoachChestPadUI.ts"
+    ],
+    "ownership": {
+      "CprCoachMain.ts": "@component on CprStage; orchestrates flow start->call->compressions->breaths(->compressions)->swap; wires UI events; owns cycle timer tick; public getters getStep(): string, getCompressionCount(): number, isBeatRunning(): boolean, getLastFeedback(): string, getCycleSecondsRemaining(): number; logs every transition as '[CPR] step=<step> count=<n> beat=<bool>' and each compression as '[CPR] compression=<n> feedback=<text>'",
+      "CprCoachState.ts": "plain TS; single owner of step enum ('start'|'call'|'compressions'|'breaths'|'swap'), compression count, set size, cycle elapsed, last feedback; pure transitions start(), confirmCalled(), addCompression(), breathsDone(), cycleExpired(), continueAfterSwap(), reset()",
+      "CprCoachBeatController.ts": "@component on CompressionVisuals root; metronome at bpm via UpdateEvent, pulses BeatRing scale 10->16->10 cm and HandTarget glow each beat, fires onBeat; judge(pinchTime): 'on beat'|'faster'|'slower'; start()/stop()/isRunning()",
+      "CprCoachAudioController.ts": "@component on AudioRoot; playBeat(), playChime(), playClick(); refs to three AudioComponents",
+      "CprCoachSceneContracts.ts": "plain TS constants: authored root names, asset paths (Assets/GeneratedMeshes/*, Assets/GeneratedSFX/*), log prefix '[CPR]'",
+      "CprCoachStepCardUI.ts": "UIKit Frame card: title/body/primary button/Reset; passive view",
+      "CprCoachCompressionHudUI.ts": "frameless UIKit text HUD: count, timer + timer icon, fading feedback line; passive view",
+      "CprCoachChestPadUI.ts": "UIKit button 22x18 flat over chest with faint outline + hover highlight; emits onPress per pinch; passive view"
+    },
+    "exposure_plan": {
+      "CprCoachMain.ts": "Settings: bpm (110, slider 100-120), compressionsPerSet (30), cycleSeconds (120), timingTolerance (0.15), floorY (-155); References: beat, audio, stepCard, hud, chestPad, compressionVisualsRoot",
+      "CprCoachBeatController.ts": "Settings: ringMinCm (10), ringMaxCm (16), glowColor (ColorWidget, light mint); References: beatRing, handTarget, audio",
+      "CprCoachCompressionHudUI.ts": "Settings: feedbackSeconds (0.5), textColor (ColorWidget, soft white)",
+      "CprCoachStepCardUI.ts": "Settings: disclaimerText (Start-card disclaimer string)"
+    },
+    "flow": "Start -> step 'call' (card: 'Check response and call emergency services' / button \"I've called for help\") -> 'compressions' (show target/ring/pad/HUD, beat starts, cycle timer runs) -> 30th pinch: beat stops, visuals hide, chime, card 'Give 2 breaths' / 'Breaths done' -> count=0, beat restarts -> when cycle timer hits 0: beat stops, chime, card 'Swap rescuers now' / 'Continue' -> new cycle. Reset (always on card) -> 'start', count 0, beat stopped, visuals hidden, timer reset."
+  },
+  "ui_api": [
+    {
+      "path": "Assets/Scripts/CprCoachStepCardUI.ts",
+      "class_name": "CprCoachStepCardUI",
+      "root": "StepCardRoot",
+      "public_methods": [
+        "showStep(title: string, body: string, primaryLabel: string, primaryIcon: string): void",
+        "setPrimaryEnabled(enabled: boolean): void",
+        "getTitle(): string",
+        "getPrimaryLabel(): string"
+      ],
+      "events": [
+        "onPrimary: PublicApi<void>",
+        "onReset: PublicApi<void>"
+      ]
+    },
+    {
+      "path": "Assets/Scripts/CprCoachCompressionHudUI.ts",
+      "class_name": "CprCoachCompressionHudUI",
+      "root": "CompressionHudRoot",
+      "public_methods": [
+        "setVisible(visible: boolean): void",
+        "setCount(count: number, total: number): void",
+        "setTimer(secondsRemaining: number): void",
+        "flashFeedback(text: string): void",
+        "getCountText(): string",
+        "getFeedbackText(): string"
+      ],
+      "events": []
+    },
+    {
+      "path": "Assets/Scripts/CprCoachChestPadUI.ts",
+      "class_name": "CprCoachChestPadUI",
+      "root": "ChestPadRoot",
+      "public_methods": [
+        "setVisible(visible: boolean): void",
+        "setInteractable(enabled: boolean): void"
+      ],
+      "events": [
+        "onPress: PublicApi<void>"
+      ]
+    }
+  ],
+  "music_included": false
+}

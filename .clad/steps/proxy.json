@@ -1,0 +1,14 @@
+{
+  "step": "proxy",
+  "status": "ok",
+  "errors": [],
+  "deviations": ["python3 on PATH is the MS Store stub; ran gen-proxy-glb.py with C:/Users/sagar/AppData/Local/Programs/Python/Python312/python.exe"],
+  "retries": 1,
+  "proxies": [
+    {"name": "CprMannequin", "path": "Assets/GeneratedMeshes/CprMannequin.glb", "status": "ok", "primitive": "capsule", "target_size_cm": {"x": 170, "y": 22, "z": 46}, "aabb_cm": [170, 22, 46], "grounded": true, "replaced_by_step": "mesh"},
+    {"name": "TrainingMat", "path": "Assets/GeneratedMeshes/TrainingMat.glb", "status": "ok", "primitive": "plane", "target_size_cm": {"x": 195, "y": 1, "z": 80}, "aabb_cm": [195, 1, 80], "grounded": true, "replaced_by_step": "mesh"},
+    {"name": "HandTarget", "path": "Assets/GeneratedMeshes/HandTarget.glb", "status": "ok", "primitive": "cylinder", "target_size_cm": {"x": 8, "y": 0.3, "z": 8}, "aabb_cm": [8, 0.3, 8], "grounded": true, "replaced_by_step": "mesh"},
+    {"name": "BeatRing", "path": "Assets/GeneratedMeshes/BeatRing.glb", "status": "ok", "primitive": "cylinder", "target_size_cm": {"x": 10, "y": 0.2, "z": 10}, "aabb_cm": [10, 0.2, 10], "grounded": true, "replaced_by_step": "mesh"},
+    {"name": "ChestPadOutline", "path": "Assets/GeneratedMeshes/ChestPadOutline.glb", "status": "ok", "primitive": "plane", "target_size_cm": {"x": 22, "y": 0.2, "z": 18}, "aabb_cm": [22, 0.2, 18], "grounded": true, "replaced_by_step": "mesh"}
+  ]
+}

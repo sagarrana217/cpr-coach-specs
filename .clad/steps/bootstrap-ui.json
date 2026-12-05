@@ -1,0 +1,24 @@
+{
+  "step": "bootstrap-ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "ThemeManager already existed as first scene root (_theme=System3, scriptAsset Packages/UIKit.lspkg/Scripts/Themes/ThemeManager.ts); reused, not re-created.",
+    "No ImageMaterial created: grep for Component.Image / ImageMaterial.mat in Assets/Scripts found no hits.",
+    "StepCardRoot rotation (-50,48,0) kept: computed world +Z forward (0.478,0.766,0.430) vs direction to camera (0.445,0.804,0.395) is about 3 degrees off, so it faces the camera and is not mirrored. HUD forward (0,0.866,0.5) matches the camera direction exactly; ChestPad faces +Y (up).",
+    "Inspector values on the freshly attached components read disclaimerText='' (module default is DEFAULT_DISCLAIMER) and feedbackSeconds=0 (module default is 0.5); textColor holds its default. bootstrap-scripts should set feedbackSeconds=0.5, and also disclaimerText if the safety caption is wanted. Not wired here because bootstrap-ui is out of scope for wiring.",
+    "Project not saved: the orchestrator said bootstrap-scripts does the save, and that instruction took precedence over this step's own save rule.",
+    "Recompile succeeded. Runtime capture not taken because the edit-time IDs are not runtime uniqueIds. Facing was checked numerically instead."
+  ],
+  "retries": 0,
+  "applies_used": 1,
+  "created_roots": ["CprStage/ChestPadRoot", "CprStage/CompressionHudRoot", "CprStage/StepCardRoot"],
+  "apply_errors": [],
+  "ui_components_attached": [
+    {"root": "CprStage/StepCardRoot", "object_id": "520a042b-f61f-4084-a28e-e74238d6f70f", "component_id": "0f7024be-7bb7-42df-a83e-35ed42995162", "script": "Assets/Scripts/CprCoachStepCardUI.ts", "class": "CprCoachStepCardUI"},
+    {"root": "CprStage/CompressionHudRoot", "object_id": "3ef8433c-4945-41b4-9881-e321cf5a25d9", "component_id": "6fce2f72-5928-4e00-ad95-5e8fdaa211ca", "script": "Assets/Scripts/CprCoachCompressionHudUI.ts", "class": "CprCoachCompressionHudUI"},
+    {"root": "CprStage/ChestPadRoot", "object_id": "30562ba3-a0aa-4657-afe7-546ca00a48de", "component_id": "cee2fe3f-9e0a-4795-bd07-3d0fb035ed20", "script": "Assets/Scripts/CprCoachChestPadUI.ts", "class": "CprCoachChestPadUI"}
+  ],
+  "created_assets": [],
+  "screenshot_paths": []
+}

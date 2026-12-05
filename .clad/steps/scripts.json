@@ -1,0 +1,285 @@
+{
+  "step": "scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Reconciled against .clad/steps/ui.json (status ok): every UI call I make matches ui_api exactly. These are called: showStep, setPrimaryEnabled, onPrimary, onReset, setVisible, setCount, setTimer, flashFeedback, setInteractable, and onPress. The ui step added getters, which are unused. primaryIcon is passed as an icon name, such as play_arrow, which matches StepCardUI.iconFor(name). TypeScript recompile succeeded.",
+    "verify-scripts warn lifecycle-no-onstart on CprCoachBeatController: kept on purpose. Its only sibling call is audio.playBeat() from the UpdateEvent beat path, which runs only after Main.onStart calls start(), and it is null-guarded.",
+    "CprCoachBeatController is hosted on a dedicated child CprStage/BeatController, not on CompressionVisuals as the plan said. Main toggles CompressionVisuals.enabled for visibility, and disabling a script's own host would stop its UpdateEvent and could leave it unawoken if the root were authored disabled.",
+    "Added an optional @input chestPadOutline on CprCoachMain (@allowUndefined). Skeleton parented ChestPadOutline under CprStage, not under ChestPadRoot, so Main hides and shows it along with the compression visuals.",
+    "BeatController.handTarget should be wired to the mesh child HandTarget/HandTargetMesh so that the RenderMeshVisual glow, a baseColor lerp, finds its material. Wiring the wrapper still pulses scale, but there is no colour glow.",
+    "The cycle timer ticks only during the 'compressions' step (it pauses on the breaths card). Timing judgement follows the plan rule; the first press before any beat counts as 'on beat'.",
+    "mesh.json cross-check: all aabb_cm match target_size_cm (primitive proxies kept, grounded, no animation). BeatRing is a solid disc, not an open ring; the script scales it 1.0..1.6 on X/Z either way."
+  ],
+  "retries": 0,
+  "scripts": [
+    {
+      "path": "Assets/Scripts/CprCoachMain.ts",
+      "role": "entry",
+      "inputs": [
+        {
+          "name": "debugColliders",
+          "type": "boolean"
+        },
+        {
+          "name": "bpm",
+          "type": "number"
+        },
+        {
+          "name": "compressionsPerSet",
+          "type": "number"
+        },
+        {
+          "name": "cycleSeconds",
+          "type": "number"
+        },
+        {
+          "name": "timingTolerance",
+          "type": "number"
+        },
+        {
+          "name": "floorY",
+          "type": "number"
+        },
+        {
+          "name": "beat",
+          "type": "CprCoachBeatController"
+        },
+        {
+          "name": "audio",
+          "type": "CprCoachAudioController"
+        },
+        {
+          "name": "stepCard",
+          "type": "CprCoachStepCardUI"
+        },
+        {
+          "name": "hud",
+          "type": "CprCoachCompressionHudUI"
+        },
+        {
+          "name": "chestPad",
+          "type": "CprCoachChestPadUI"
+        },
+        {
+          "name": "compressionVisualsRoot",
+          "type": "SceneObject"
+        },
+        {
+          "name": "chestPadOutline",
+          "type": "SceneObject (optional)"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scripts/CprCoachState.ts",
+      "role": "state (plain TS)",
+      "inputs": []
+    },
+    {
+      "path": "Assets/Scripts/CprCoachBeatController.ts",
+      "role": "controller (metronome, ring pulse, timing judge)",
+      "inputs": [
+        {
+          "name": "beatRing",
+          "type": "SceneObject"
+        },
+        {
+          "name": "handTarget",
+          "type": "SceneObject"
+        },
+        {
+          "name": "audio",
+          "type": "CprCoachAudioController"
+        },
+        {
+          "name": "ringMinCm",
+          "type": "number"
+        },
+        {
+          "name": "ringMaxCm",
+          "type": "number"
+        },
+        {
+          "name": "glowColor",
+          "type": "vec4"
+        },
+        {
+          "name": "bpm",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scripts/CprCoachAudioController.ts",
+      "role": "audio controller",
+      "inputs": [
+        {
+          "name": "beatAudio",
+          "type": "AudioComponent"
+        },
+        {
+          "name": "chimeAudio",
+          "type": "AudioComponent"
+        },
+        {
+          "name": "clickAudio",
+          "type": "AudioComponent"
+        },
+        {
+          "name": "beatVolume",
+          "type": "number"
+        },
+        {
+          "name": "chimeVolume",
+          "type": "number"
+        },
+        {
+          "name": "clickVolume",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scripts/CprCoachSceneContracts.ts",
+      "role": "shared constants/types (plain TS)",
+      "inputs": []
+    }
+  ],
+  "recompile_status": "ok",
+  "lifecycle_gate": "passed",
+  "animation_gated": [],
+  "aabb_applied": true,
+  "fanout": {
+    "files_total": 5,
+    "files_delegated": 3,
+    "spawn_messages": 1,
+    "inline_files": [
+      "Assets/Scripts/CprCoachSceneContracts.ts",
+      "Assets/Scripts/CprCoachMain.ts"
+    ]
+  },
+  "wiring_manifest": {
+    "attach": [
+      {
+        "script": "Assets/Scripts/CprCoachMain.ts",
+        "target": "CprStage"
+      },
+      {
+        "script": "Assets/Scripts/CprCoachBeatController.ts",
+        "target": "CprStage/BeatController",
+        "create_child": {
+          "parent": "CprStage",
+          "name": "BeatController",
+          "position_cm": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      },
+      {
+        "script": "Assets/Scripts/CprCoachAudioController.ts",
+        "target": "CprStage/AudioRoot"
+      }
+    ],
+    "audio_components": [
+      {
+        "target": "CprStage/AudioRoot",
+        "id": "beatAudio",
+        "track": "Assets/GeneratedSFX/BeatClick.wav"
+      },
+      {
+        "target": "CprStage/AudioRoot",
+        "id": "chimeAudio",
+        "track": "Assets/GeneratedSFX/AttentionChime.wav"
+      },
+      {
+        "target": "CprStage/AudioRoot",
+        "id": "clickAudio",
+        "track": "Assets/GeneratedSFX/ButtonClick.wav"
+      }
+    ],
+    "wires": [
+      {
+        "script": "CprCoachMain",
+        "input": "beat",
+        "target": "CprStage/BeatController",
+        "component": "CprCoachBeatController"
+      },
+      {
+        "script": "CprCoachMain",
+        "input": "audio",
+        "target": "CprStage/AudioRoot",
+        "component": "CprCoachAudioController"
+      },
+      {
+        "script": "CprCoachMain",
+        "input": "stepCard",
+        "target": "StepCardRoot",
+        "component": "CprCoachStepCardUI"
+      },
+      {
+        "script": "CprCoachMain",
+        "input": "hud",
+        "target": "CompressionHudRoot",
+        "component": "CprCoachCompressionHudUI"
+      },
+      {
+        "script": "CprCoachMain",
+        "input": "chestPad",
+        "target": "ChestPadRoot",
+        "component": "CprCoachChestPadUI"
+      },
+      {
+        "script": "CprCoachMain",
+        "input": "compressionVisualsRoot",
+        "target": "CprStage/CompressionVisuals",
+        "component": "SceneObject"
+      },
+      {
+        "script": "CprCoachMain",
+        "input": "chestPadOutline",
+        "target": "ChestPadOutline (CprStage/ChestPadOutline unless bootstrap-ui reparented it)",
+        "component": "SceneObject"
+      },
+      {
+        "script": "CprCoachBeatController",
+        "input": "beatRing",
+        "target": "CprStage/CompressionVisuals/BeatRing",
+        "component": "SceneObject"
+      },
+      {
+        "script": "CprCoachBeatController",
+        "input": "handTarget",
+        "target": "CprStage/CompressionVisuals/HandTarget/HandTargetMesh",
+        "component": "SceneObject"
+      },
+      {
+        "script": "CprCoachBeatController",
+        "input": "audio",
+        "target": "CprStage/AudioRoot",
+        "component": "CprCoachAudioController"
+      },
+      {
+        "script": "CprCoachAudioController",
+        "input": "beatAudio",
+        "target": "CprStage/AudioRoot",
+        "component": "AudioComponent#beatAudio"
+      },
+      {
+        "script": "CprCoachAudioController",
+        "input": "chimeAudio",
+        "target": "CprStage/AudioRoot",
+        "component": "AudioComponent#chimeAudio"
+      },
+      {
+        "script": "CprCoachAudioController",
+        "input": "clickAudio",
+        "target": "CprStage/AudioRoot",
+        "component": "AudioComponent#clickAudio"
+      }
+    ],
+    "explicit_defaults": []
+  }
+}

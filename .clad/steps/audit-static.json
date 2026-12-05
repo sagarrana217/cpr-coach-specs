@@ -1,0 +1,30 @@
+{
+  "step": "audit-static",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Hard Rule 3: 0 matches in non-UI scripts; 0 hand-rolled primitives in *UI.ts (ChestPad uses UIKit RoundedRectangle + Ghost Button, StepCard uses Frame + FlexLayout, HUD uses FlexLayout); 0 carve-outs.",
+    "requireAsset: 10/10 paths resolve (3 SFX, 6 icons + timer reused in HUD).",
+    "No theme-private writes; no BackPlate; StepCard Frame sets showCloseButton=false with no hand-made close button.",
+    "No music planned, so the music .play(-1) check does not apply. All files are under 400 lines (max 335, CprCoachStepCardUI.ts).",
+    "Manifest-disk-scripts: 5/5 meshes, 3/3 SFX and 6/6 icons are on disk. SFX and icons are referenced via requireAsset. HandTarget/BeatRing/ChestPadOutline are wired via @input in wiring_manifest. CprMannequin/TrainingMat are static props placed by bootstrap.",
+    "Design-brief flow checked: Start (disclaimer body) -> call card -> compressions at 110 bpm with click, N/30 count, on beat/faster/slower with 0.5s feedback -> at 30, beat stops, visuals hide, chime plays, 'Give 2 breaths'/'Breaths done' -> count resets and beat restarts; at 120s: chime + 'Swap rescuers now' + Continue; Reset -> Start. All present."
+  ],
+  "retries": 0,
+  "issues": [
+    {
+      "category": "exposure-discipline",
+      "severity": "soft",
+      "file": "Assets/Scripts/CprCoachBeatController.ts",
+      "detail": "@input bpm (line 20) is a dead knob: CprCoachMain.onStart always calls beat.setBpm(this.bpm), which overwrites it, so editing it in the Inspector does nothing. Drop the @input and keep it as a plain field. Main.bpm stays the single source.",
+      "responsible_step": "scripts"
+    },
+    {
+      "category": "design-brief-fidelity",
+      "severity": "soft",
+      "file": "Assets/Scripts/CprCoachState.ts",
+      "detail": "tickCycle only advances during the 'compressions' step, so the 2-minute rescuer timer pauses on the breaths card. Real time to the swap prompt is therefore over 2 minutes. The brief says the timer counts the 2-minute rescuer cycle, which includes breaths. Consider ticking during 'breaths' too, and reach the swap after Breaths done if it expires there. The scripts step recorded this as an intentional deviation, so this is advisory.",
+      "responsible_step": "scripts"
+    }
+  ]
+}

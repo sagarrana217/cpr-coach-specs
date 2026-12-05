@@ -1,0 +1,19 @@
+{
+  "step": "mesh",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Signed out (is_authorized=false) and Blender CLI not found: per build-mesh Signed-out rule inside specs-build-experience, SPECS and FAST3D were not called (FAST3D also requires sign-in) and voxel is unavailable, so the proxy-step primitive GLBs are kept as the final meshes (backend=primitive). No job was submitted and no GLB was overwritten.",
+    "Shape fidelity is placeholder-level: CprMannequin is a 170x22x46 capsule (no head/limbs), BeatRing is a solid 10 cm cylinder disc (no open centre), ChestPadOutline is a solid 22x18 plane (not an outline frame), TrainingMat is a 195x80 plane with zero thickness (no rim). If ring/outline readability matters, the scripts step can build them at runtime with MeshBuilder (mesh-builder-scripting) or re-run this step after Lens Studio sign-in for SPECS generation.",
+    "No re-bind performed: no GLB was overwritten, so skeleton instances keep their valid mesh assets."
+  ],
+  "retries": 0,
+  "meshes": [
+    {"name": "CprMannequin", "path": "Assets/GeneratedMeshes/CprMannequin.glb", "status": "ok", "backend": "primitive", "backend_reason": "signed_out", "primitive": "capsule", "aabb_cm": [170, 22, 46], "aabb_center_offset_cm": [0, 11, 0], "aabb_min_cm": [-85, 0, -23], "forward_axis": "n/a", "upright": true, "completeness": "verified", "grounded": true, "animation_available": false, "normalized": false, "size_warning": false},
+    {"name": "TrainingMat", "path": "Assets/GeneratedMeshes/TrainingMat.glb", "status": "ok", "backend": "primitive", "backend_reason": "signed_out", "primitive": "plane", "aabb_cm": [195, 0, 80], "aabb_center_offset_cm": [0, 0, 0], "aabb_min_cm": [-97.5, 0, -40], "forward_axis": "n/a", "upright": true, "completeness": "verified", "grounded": true, "animation_available": false, "normalized": false, "size_warning": false},
+    {"name": "HandTarget", "path": "Assets/GeneratedMeshes/HandTarget.glb", "status": "ok", "backend": "primitive", "backend_reason": "signed_out", "primitive": "cylinder", "aabb_cm": [8, 0.3, 8], "aabb_center_offset_cm": [0, 0.15, 0], "aabb_min_cm": [-4, 0, -4], "forward_axis": "n/a", "upright": true, "completeness": "verified", "grounded": true, "animation_available": false, "normalized": false, "size_warning": false},
+    {"name": "BeatRing", "path": "Assets/GeneratedMeshes/BeatRing.glb", "status": "ok", "backend": "primitive", "backend_reason": "signed_out", "primitive": "cylinder", "aabb_cm": [10, 0.2, 10], "aabb_center_offset_cm": [0, 0.1, 0], "aabb_min_cm": [-5, 0, -5], "forward_axis": "n/a", "upright": true, "completeness": "verified", "grounded": true, "animation_available": false, "normalized": false, "size_warning": false},
+    {"name": "ChestPadOutline", "path": "Assets/GeneratedMeshes/ChestPadOutline.glb", "status": "ok", "backend": "primitive", "backend_reason": "signed_out", "primitive": "plane", "aabb_cm": [22, 0, 18], "aabb_center_offset_cm": [0, 0, 0], "aabb_min_cm": [-11, 0, -9], "forward_axis": "n/a", "upright": true, "completeness": "verified", "grounded": true, "animation_available": false, "normalized": false, "size_warning": false}
+  ],
+  "rebind": {"performed": false, "reason": "no GLB overwritten (proxies kept as final under signed-out rule)", "instances": []}
+}

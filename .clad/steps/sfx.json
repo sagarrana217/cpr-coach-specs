@@ -1,0 +1,13 @@
+{
+  "step": "sfx",
+  "status": "ok",
+  "errors": [],
+  "deviations": ["AttentionChime hand-rolled (two bells E5->B5 rising fifth + smallRoom reverb) because uiNotify picks a random, possibly falling interval", "BeatClick hand-rolled as a short tonal wood-knock via designImpact, trimmed to 45 ms"],
+  "retries": 0,
+  "rendered": [
+    {"name": "BeatClick", "path": "C:/Users/sagar/specs/cpr-coach/Assets/GeneratedSFX/BeatClick.wav", "duration_s": 0.045, "peak_db": -0.45},
+    {"name": "AttentionChime", "path": "C:/Users/sagar/specs/cpr-coach/Assets/GeneratedSFX/AttentionChime.wav", "duration_s": 0.82, "peak_db": -0.45},
+    {"name": "ButtonClick", "path": "C:/Users/sagar/specs/cpr-coach/Assets/GeneratedSFX/ButtonClick.wav", "duration_s": 0.08, "peak_db": -0.45}
+  ],
+  "failed": []
+}

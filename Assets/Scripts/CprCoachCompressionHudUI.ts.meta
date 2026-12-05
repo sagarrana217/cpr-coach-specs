@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/e90622b3-6492-441a-95d4-e80e143f26e1>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 06d85e9d-57c7-45e4-bad6-5c5a981c3666
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 06d85e9d-57c7-45e4-bad6-5c5a981c3666
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> bafc224e-d65d-4501-a51f-33c1db2ebff1
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/bafc224e-d65d-4501-a51f-33c1db2ebff1>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 86df10b4-798d-4fb1-8c9e-f38b6ae6de22
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    feedbackSeconds: false
+    textColor: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - feedbackSeconds: !<float> 0.000000
+      textColor: !<Vec4> {x: 0.950000, y: 0.960000, z: 0.940000, w: 1.000000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input float feedbackSeconds
+    - '// @input vec4 textColor = {0.95,0.96,0.94,1} {"widget":"color"}'

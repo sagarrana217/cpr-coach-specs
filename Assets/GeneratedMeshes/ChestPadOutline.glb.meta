@@ -1,0 +1,125 @@
+- !<AssetImportMetadata/704ef0e6-3371-4df1-8702-d7b99d75aa32>
+  ImportedAssetIds:
+    26ba073d67b9d0dd: !<reference> c3dc12a3-b2e7-4007-8984-4feb32ff756c
+    88ab437fd121cc69: !<reference> 33cd5a8c-9bb4-4dd9-bbce-47aac91670cb
+    8c2c6f3cf8d060fd: !<reference> 936129af-6ef6-4aa7-a6ac-11957fff76ab
+    Meshes/Mesh 1: !<reference> da08f542-401f-46a3-9dee-cd72a4aea061
+    Scene: !<reference> 5ad77f98-66e9-43ed-a767-febdc8f8a9b0
+    d596665d1a4bffd1: !<reference> eeebd984-899c-4583-87b9-94e7d698c2a3
+    ed3acca98b96b0a1: !<reference> 825534aa-90a9-4250-96f5-392a484da320
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 5ad77f98-66e9-43ed-a767-febdc8f8a9b0
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 7acede35-0cc5-42b2-b312-e80e3215e843
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/33cd5a8c-9bb4-4dd9-4431-b85536e98f34>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 936129af-6ef6-4aa7-5953-ee6a80008954
+  Components:
+    []
+- !<ObjectPrefabAssetData/7acede35-0cc5-42b2-b312-e80e3215e843>
+  Prototype: !<ObjectOwner/8b7a5e4b-2c1f-436c-abb1-d6d2697d4237>
+    PackagePath: ""
+    objects:
+      - !<own> c3dc12a3-b2e7-4007-767b-b014cd008a93
+- !<SceneObject/825534aa-90a9-4250-690a-c6d5b7b25cdf>
+  PrefabRemaps:
+    []
+  Name: geometry_0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> eeebd984-899c-4583-7846-6b1829673d5c
+- !<SceneObject/936129af-6ef6-4aa7-5953-ee6a80008954>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 825534aa-90a9-4250-690a-c6d5b7b25cdf
+  Components:
+    []
+- !<SceneObject/c3dc12a3-b2e7-4007-767b-b014cd008a93>
+  PrefabRemaps:
+    []
+  Name: ChestPadOutline
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 33cd5a8c-9bb4-4dd9-4431-b85536e98f34
+  Components:
+    []
+- !<RenderMeshVisual/eeebd984-899c-4583-7846-6b1829673d5c>
+  PrefabRemaps:
+    []
+  Name: ""
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    []
+  Mesh: !<reference> da08f542-401f-46a3-9dee-cd72a4aea061
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

@@ -1,0 +1,87 @@
+- !<AssetImportMetadata/e515df98-cf8a-4e7d-be61-a975016cfb1f>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 4bbdcfe5-751e-41c1-8f54-7e2f50a45116
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 4bbdcfe5-751e-41c1-8f54-7e2f50a45116
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 3a3dc9ca-193c-48cb-8ac4-260da48819b0
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/3a3dc9ca-193c-48cb-8ac4-260da48819b0>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: d3e015a2-5022-4f9c-9b7d-1162d9e15736
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audio: false
+    beat: false
+    bpm: false
+    chestPad: false
+    chestPadOutline: false
+    compressionVisualsRoot: false
+    compressionsPerSet: false
+    cycleSeconds: false
+    debugColliders: false
+    floorY: false
+    hud: false
+    stepCard: false
+    timingTolerance: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - debugColliders: false
+      bpm: !<float> 110.000000
+      compressionsPerSet: !<float> 30.000000
+      cycleSeconds: !<float> 120.000000
+      timingTolerance: 0.150000
+      floorY: !<float> -155.000000
+      beat: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      audio: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      stepCard: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      hud: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      chestPad: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      compressionVisualsRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      chestPadOutline: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input bool debugColliders
+    - '// @ui {"widget":"group_start", "label":"Settings"}'
+    - '// @input float bpm = 110 {"widget":"slider", "min":100, "max":120, "step":1}'
+    - // @input float compressionsPerSet = 30
+    - // @input float cycleSeconds = 120
+    - "// @input float timingTolerance = 0.15 {\"hint\":\"Fraction of the beat interval counted as 'on beat'\"}"
+    - '// @input float floorY = -155 {"hint":"World Y of the floor; the stage root is shifted by (floorY - (-155))"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"group_start", "label":"References"}'
+    - // @input AssignableType_1 beat
+    - // @input AssignableType_2 audio
+    - // @input AssignableType_3 stepCard
+    - // @input AssignableType_4 hud
+    - // @input AssignableType_5 chestPad
+    - // @input SceneObject compressionVisualsRoot
+    - '// @input SceneObject chestPadOutline {"hint":"Optional: ChestPadOutline mesh root, hidden with the compression visuals"}'
+    - '// @ui {"widget":"group_end"}'

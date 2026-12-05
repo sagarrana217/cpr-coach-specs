@@ -1,0 +1,17 @@
+{
+  "step": "init",
+  "status": "success",
+  "errors": [],
+  "deviations": [],
+  "retries": 0,
+  "project_ready": true,
+  "project_path": "C:/Users/sagar/specs/cpr-coach/cpr-coach.esproj",
+  "sik_installed": true,
+  "uikit_installed": true,
+  "blockers": [],
+  "warnings": [
+    "isAuthorized=false: SPECS Text-to-3D, AI image generation, RSG tokens and publish require Lens Studio sign-in",
+    "Blender CLI not found: voxel/rigged-GLB backend unavailable; FAST3D reachable, code-authored MeshBuilder still available"
+  ],
+  "packages_installed": []
+}

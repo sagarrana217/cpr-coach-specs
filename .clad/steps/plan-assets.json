@@ -1,0 +1,37 @@
+{
+  "step": "plan-assets",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Signed out (is_authorized=false): AI-generated models (SPECS text-to-3D), generated images, and RSG tokens are unavailable until sign-in; all meshes planned for offline backends (code-authored MeshBuilder primitives preferred for the obvious stand-in mannequin, mat, target and ring).",
+    "No BackgroundMusic: experience is a training utility and the 110 BPM click is the only rhythmic audio; music would fight the metronome."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "clean, simple, realistic training-aid look, smooth low-detail forms",
+    "palette": "light and bright only (additive display) - pale warm grey, soft white, light mint green accents, pale sky blue; no black or dark tones",
+    "mood": "calm, focused, instructional"
+  },
+  "assets": [
+    { "type": "mesh", "name": "CprMannequin", "description": "life-size adult CPR training manikin lying on its back, arms straight at its sides, legs together; smooth featureless head tilted slightly back, simple torso with a flat chest plate, pale grey-white plastic body, obvious stand-in dummy", "animate": "no", "rest": "flat_on_surface", "target_size_cm": { "x": 170, "y": 22, "z": 46 } },
+    { "type": "mesh", "name": "TrainingMat", "description": "a flat rectangular foam exercise mat lying face-up, soft pale blue surface with a thin light-grey rim and rounded corners, very low and thin", "animate": "no", "rest": "flat_on_surface", "target_size_cm": { "x": 195, "y": 1, "z": 80 } },
+    { "type": "mesh", "name": "HandTarget", "description": "a flat round glowing disc lying face-up, light mint green with a brighter centre dot and a soft emissive rim, marking where the heel of the hand goes", "animate": "no", "rest": "flat_on_surface", "target_size_cm": { "x": 8, "y": 0.3, "z": 8 } },
+    { "type": "mesh", "name": "BeatRing", "description": "a flat thin ring tile lying face-up with an open centre hole, light mint green emissive band about 1 cm wide, scaled by script from 10 to 16 cm each beat", "animate": "no", "rest": "flat_on_surface", "target_size_cm": { "x": 10, "y": 0.2, "z": 10 } },
+    { "type": "mesh", "name": "ChestPadOutline", "description": "a flat thin rectangular outline frame lying face-up with rounded corners and an open centre, faint pale white line about 0.6 cm wide, marking the chest press zone", "animate": "no", "rest": "flat_on_surface", "target_size_cm": { "x": 22, "y": 0.2, "z": 18 } },
+    { "type": "sfx", "name": "BeatClick", "description": "soft short metronome tick, rounded woodblock-like click, ~40 ms, gentle attack, plays once per beat at 110 BPM without fatigue" },
+    { "type": "sfx", "name": "AttentionChime", "description": "clear two-note rising bell chime, ~0.8 s, bright but calm, signals the breaths step or swap-rescuers prompt" },
+    { "type": "sfx", "name": "ButtonClick", "description": "short crisp soft UI confirm click for step-card buttons" },
+    { "type": "icon", "name": "play_arrow", "description": "Start button" },
+    { "type": "icon", "name": "call", "description": "I've called for help button" },
+    { "type": "icon", "name": "air", "description": "Breaths done button" },
+    { "type": "icon", "name": "swap_horiz", "description": "Swap rescuers / Continue button" },
+    { "type": "icon", "name": "restart_alt", "description": "Reset button" },
+    { "type": "icon", "name": "timer", "description": "2-minute rescuer cycle timer" },
+    { "type": "ui", "name": "CprCoachUI", "description": "Step card next to the mannequin's head, compression HUD above the chest, and the chest-pad pinch target. Light text and outlines only.", "elements": [
+      { "element": "dialog", "name": "stepCard", "description": "~25 cm wide always-visible card beside the head showing one step at a time: title, short body text, one big primary button, small Reset button. Start step shows the training disclaimer.", "labels": ["CPR Coach", "Check response and call emergency services", "Give 2 breaths", "Swap rescuers now", "Push hard and fast in the centre of the chest", "Practice aid for mannequin training only, not medical guidance. Adult guideline: 100-120 per minute, 30 compressions to 2 breaths.", "Start", "I've called for help", "Breaths done", "Continue", "Reset"], "container": "frame" },
+      { "element": "hud-panel", "name": "compressionHud", "description": "Frameless HUD ~12 cm above the chest, tilted to face the user: large count, small cycle timer with timer icon, and a feedback line that flashes for ~0.5 s then fades. Hidden outside compressions.", "labels": ["30 / 30", "1:59", "on beat", "faster", "slower"], "container": "none" },
+      { "element": "button", "name": "chestPadButton", "description": "22 x 18 cm nearly invisible pinch target lying over the chest with a faint outline; each pinch = one compression; highlights on hover. Hidden outside compressions.", "labels": [], "container": "frame" }
+    ]}
+  ]
+}

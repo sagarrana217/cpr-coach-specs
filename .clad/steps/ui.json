@@ -1,0 +1,32 @@
+{
+  "step": "ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "UIKitHelpers.ts not copied: helper stamp is 'LS 5.25', not exact match of active 5.25.1.26112106; each module is self-contained against installed UIKit 4.0.0 declarations.",
+    "StepCard: Reset button lives in the header row beside the title (Ghost capsule, 6x2.6 cm) and Frame innerSize is 25x20 cm, so the overall card is about 33x28 cm, not 33x26.",
+    "StepCard: the disclaimer caption shows automatically when primaryLabel==='Start' and body!==disclaimerText; setDisclaimerVisible() overrides that rule.",
+    "Runtime and preview verification deferred: the UI scripts are not attached to their roots yet (bootstrap-ui does that). Depth separation was applied by construction (Canvas plus +Z content lift)."
+  ],
+  "retries": 0,
+  "modules": [
+    {"path": "Assets/Scripts/CprCoachStepCardUI.ts", "class_name": "CprCoachStepCardUI", "root": "StepCardRoot",
+     "public_methods": ["showStep(title: string, body: string, primaryLabel: string, primaryIcon: string): void", "setPrimaryEnabled(enabled: boolean): void", "getTitle(): string", "getPrimaryLabel(): string", "setDisclaimerVisible(visible: boolean): void", "getBody(): string"],
+     "events": ["onPrimary: PublicApi<void>", "onReset: PublicApi<void>"],
+     "inspector": ["disclaimerText: string"]},
+    {"path": "Assets/Scripts/CprCoachCompressionHudUI.ts", "class_name": "CprCoachCompressionHudUI", "root": "CompressionHudRoot",
+     "public_methods": ["setVisible(visible: boolean): void", "setCount(count: number, total: number): void", "setTimer(secondsRemaining: number): void", "flashFeedback(text: string): void", "getCountText(): string", "getFeedbackText(): string"],
+     "events": [],
+     "inspector": ["feedbackSeconds: number = 0.5", "textColor: vec4 (soft white)"]},
+    {"path": "Assets/Scripts/CprCoachChestPadUI.ts", "class_name": "CprCoachChestPadUI", "root": "ChestPadRoot",
+     "public_methods": ["setVisible(visible: boolean): void", "setInteractable(enabled: boolean): void", "isVisible(): boolean", "getPressCount(): number"],
+     "events": ["onPress: PublicApi<void>"]}
+  ],
+  "notes": "All modules build in OnStartEvent under a child host on their root (CardHost/HudHost/PadHost) and buffer every public call made before the build. HUD and chest pad start hidden until setVisible(true). onPress fires on Button onTriggerDown; onPrimary and onReset fire on onTriggerUp. No material assets are required (no requireAsset of .mat). The chest pad is a UIKit Button (Interactable + 22x18x2 cm collider).",
+  "icons_used": ["Assets/Icons/play_arrow.png", "Assets/Icons/call.png", "Assets/Icons/air.png", "Assets/Icons/swap_horiz.png", "Assets/Icons/restart_alt.png", "Assets/Icons/timer.png"],
+  "text_only_fallbacks": [],
+  "ui_packages": {
+    "UIKit": {"installed_version": "4.0.0", "contract": "references/uikit-4.0.md", "imports_verified": true},
+    "InteractionKit": {"installed_version": "4.0.0"}
+  }
+}

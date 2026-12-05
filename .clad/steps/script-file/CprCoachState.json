@@ -1,0 +1,1 @@
+{"path": "C:/Users/sagar/specs/cpr-coach/Assets/Scripts/CprCoachState.ts", "role": "Plain TS class (no component) owning CPR flow state: step, compression count, set size, cycle elapsed seconds, last feedback", "inputs": [], "exports": ["CprCoachState"], "concerns": "none"}

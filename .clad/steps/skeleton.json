@@ -1,0 +1,24 @@
+{
+  "step": "skeleton",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Re-created after unsaved prior session; single apply (13 creates, 0 errors) using @id prefab refs.",
+    "ChestPadRoot / CompressionHudRoot / StepCardRoot NOT created (owned by bootstrap-ui). ChestPadOutline parented directly under CprStage at world (0,-133.6,-70).",
+    "Proxies render magenta (no material in primitive GLBs) - expected.",
+    "Wrappers are plain (scale 1); each <Name>Mesh child is the sole prefab root carrying the x100 import scale.",
+    "Project NOT saved by this step (per instructions; bootstrap-scripts owns the save)."
+  ],
+  "retries": 0,
+  "applies_used": 1,
+  "apply_errors": [],
+  "created_roots": ["CprStage", "CprStage/TrainingMat", "CprStage/CprMannequin", "CprStage/ChestPadOutline", "CprStage/CompressionVisuals", "CprStage/CompressionVisuals/HandTarget", "CprStage/CompressionVisuals/BeatRing", "CprStage/AudioRoot"],
+  "instantiated": [
+    {"mesh": "Assets/GeneratedMeshes/TrainingMat.glb", "object_name": "TrainingMat/TrainingMatMesh", "parent": "CprStage", "position_cm": {"x": 35, "y": -155, "z": -70}, "local_position_cm": {"x": 35, "y": -155, "z": -70}, "rotation_deg": {"x": 0, "y": 0, "z": 0}, "count": 1, "measured_bounds_cm": {"min": [-62.5, -155, -110], "max": [132.5, -155, -30]}},
+    {"mesh": "Assets/GeneratedMeshes/CprMannequin.glb", "object_name": "CprMannequin/CprMannequinMesh", "parent": "CprStage", "position_cm": {"x": 35, "y": -154, "z": -70}, "local_position_cm": {"x": 35, "y": -154, "z": -70}, "rotation_deg": {"x": 0, "y": 0, "z": 0}, "count": 1, "measured_bounds_cm": {"min": [-50, -154, -93], "max": [120, -132, -47]}},
+    {"mesh": "Assets/GeneratedMeshes/ChestPadOutline.glb", "object_name": "ChestPadOutline/ChestPadOutlineMesh", "parent": "CprStage", "position_cm": {"x": 0, "y": -133.6, "z": -70}, "local_position_cm": {"x": 0, "y": -133.6, "z": -70}, "rotation_deg": {"x": 0, "y": 0, "z": 0}, "count": 1, "measured_bounds_cm": {"min": [-11, -133.6, -79], "max": [11, -133.6, -61]}},
+    {"mesh": "Assets/GeneratedMeshes/HandTarget.glb", "object_name": "HandTarget/HandTargetMesh", "parent": "CprStage/CompressionVisuals", "position_cm": {"x": 0, "y": -133.4, "z": -70}, "local_position_cm": {"x": 0, "y": -133.4, "z": -70}, "rotation_deg": {"x": 0, "y": 0, "z": 0}, "count": 1, "measured_bounds_cm": {"min": [-4, -133.4, -74], "max": [4, -133.1, -66]}},
+    {"mesh": "Assets/GeneratedMeshes/BeatRing.glb", "object_name": "BeatRing/BeatRingMesh", "parent": "CprStage/CompressionVisuals", "position_cm": {"x": 0, "y": -133.2, "z": -70}, "local_position_cm": {"x": 0, "y": -133.2, "z": -70}, "rotation_deg": {"x": 0, "y": 0, "z": 0}, "count": 1, "measured_bounds_cm": {"min": [-5, -133.2, -75], "max": [5, -133.0, -65]}}
+  ],
+  "visible_confirmed": true
+}

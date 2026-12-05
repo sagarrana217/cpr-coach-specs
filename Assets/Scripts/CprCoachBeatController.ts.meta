@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/ba4bed9c-a98e-40ef-82ad-ec79bc5f9a6a>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 18445b0e-cbc4-4c9e-8e38-026fe260a96e
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 18445b0e-cbc4-4c9e-8e38-026fe260a96e
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 2e70ceb6-f34b-4f9a-804e-c72424953832
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/2e70ceb6-f34b-4f9a-804e-c72424953832>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: e9279441-d924-4857-bb35-be47dadd9e3c
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audio: false
+    beatRing: false
+    glowColor: false
+    handTarget: false
+    ringMaxCm: false
+    ringMinCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - beatRing: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      handTarget: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      audio: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      ringMinCm: !<float> 10.000000
+      ringMaxCm: !<float> 16.000000
+      glowColor: !<Vec4> {x: 0.720000, y: 1.000000, z: 0.820000, w: 1.000000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject beatRing
+    - // @input SceneObject handTarget
+    - // @input AssignableType_1 audio
+    - // @input float ringMinCm = 10
+    - // @input float ringMaxCm = 16
+    - '// @input vec4 glowColor = {0.72,1,0.82,1} {"widget":"color"}'

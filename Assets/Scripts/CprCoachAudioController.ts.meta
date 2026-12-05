@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/9640871b-1315-4e9d-91e1-16561b233e04>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 2b5dbd4f-685e-4199-bd63-4821fe04b7b9
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 2b5dbd4f-685e-4199-bd63-4821fe04b7b9
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 5d291e6a-f7b7-4818-b699-d551f1066e33
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/5d291e6a-f7b7-4818-b699-d551f1066e33>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 70b671a1-2942-4050-bd28-d6a358bea763
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    beatAudio: false
+    beatVolume: false
+    chimeAudio: false
+    chimeVolume: false
+    clickAudio: false
+    clickVolume: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - beatAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      chimeAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      clickAudio: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      beatVolume: 0.800000
+      chimeVolume: !<float> 1.000000
+      clickVolume: 0.700000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Component.AudioComponent beatAudio
+    - // @input Component.AudioComponent chimeAudio
+    - // @input Component.AudioComponent clickAudio
+    - // @input float beatVolume = 0.8
+    - // @input float chimeVolume = 1
+    - // @input float clickVolume = 0.7
