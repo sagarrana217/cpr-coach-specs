@@ -48,5 +48,5 @@ The preview can't sense real hands pushing on a real mannequin, so one pinch on 
 Lens Studio, SPECS, CLAD, Lens Studio MCP, InteractionKit, UIKit, LEAF, TypeScript, Claude Code, Devpost Learn skill pack.
 
 ## Links
-- Repo: [GitHub URL, after you approve the push]
+- Repo: https://github.com/sagarrana217/cpr-coach-specs
 - Video: [YouTube URL, after you approve the upload]
