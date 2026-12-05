@@ -1,10 +1,8 @@
-# CPR Coach (Devpost write-up draft)
+# CPR Coach
 
 **Tagline:** A SPECS Lens that puts the CPR rhythm, hand position and next step on the mannequin itself, so your hands stay on the chest and your eyes stay on the patient.
 
 ## Inspiration
-[Placeholder: your own reason, in one or two sentences. For example a first-aid course you took, or a moment you wished you remembered the steps. Don't invent one.]
-
 CPR is a skill most people learn once and then forget. The part that slips first is the rhythm, and when you practice, your hands are busy and your eyes need to be on the chest, not on a phone propped up somewhere. That seemed like a good fit for glasses.
 
 ## What it does
@@ -32,7 +30,10 @@ It draws in the world and leaves your body free. During CPR both hands are locke
 The preview can't sense real hands pushing on a real mannequin, so one pinch on the chest pad counts as one compression. The timing feedback is real: each pinch is compared against the beat. On glasses, the next step would be using hand tracking to count compressions directly.
 
 ## Challenges
-[Placeholder: what was actually hard for you. For example getting the tools set up on Windows, or tuning where the card sits so it stays in view while looking at the chest.]
+- Getting the toolchain running on Windows took longer than the Lens itself: Lens Studio, the Claude Code CLI, the CLAD plugin and the Lens Studio MCP all have to be up, in the right folder, in the right order.
+- The preview can't feel a real push, so the design had to make the stand-in (one pinch per compression) obvious while keeping the timing feedback real.
+- SPECS has a narrow field of view and the user is looking down at a chest on the floor. Keeping the count, the target and the step card all in view at once, without anything floating at eye level, took a few rounds of placement.
+- A few bugs only showed up in the preview, like the chest pad rendering as an opaque card that hid the hand target.
 
 ## What we learned
 - Putting information on the thing it's about (the target on the breastbone) works better than a floating panel.
