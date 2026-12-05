@@ -1,13 +1,13 @@
 # CPR Coach
 
-A Lens for Snap SPECS glasses that coaches CPR practice on a training mannequin. The hand-position target, a 110 bpm beat and a compression count sit on the mannequin's chest. The next step ("Give 2 breaths", "Swap rescuers") appears on one small card next to its head. Your hands stay on the chest and your eyes stay on the patient.
+A Lens for Snap SPECS glasses that coaches CPR practice on a training mannequin, set poolside as if a swimmer has just been pulled from the water. The hand-position target, a 110 bpm beat and a compression count sit on the mannequin's chest. The next step ("Give 2 breaths", "Swap rescuers") appears on one small card next to its head. Your hands stay on the chest and your eyes stay on the patient.
 
 Built for the Devpost hackathon **Learn AR with SPECS** (Round 2).
 
 > Practice aid for mannequin training only. Not medical advice. It uses common adult guideline numbers (100 to 120 compressions a minute, 30 compressions to 2 breaths).
 
 ## How it works in the preview
-- A life-size mannequin lies on a mat on the floor in front of you.
+- A life-size mannequin lies on a mat on a tiled pool deck in front of you, with the pool edge beyond it and a lifebuoy by its feet.
 - **Start**, then **I've called for help**, on the step card by the head.
 - A green target appears on the lower breastbone and a ring pulses at 110 bpm with a click.
 - **Pinch the chest pad** once per compression (the preview stands in for real hand pushing). The count goes up and you get "on beat", "faster" or "slower".

@@ -14,7 +14,7 @@ export class CprDc5ResetScenario extends Scenario {
     expect(main.isBeatRunning()).toBe(false)
     expect(main.getCycleSecondsRemaining()).toBe(120)
     expect(getHud().getCountText()).toBe("0 / 30")
-    expect(card.getTitle()).toBe("CPR Coach")
+    expect(card.getTitle()).toBe("CPR Coach - poolside practice")
     expect(card.getPrimaryLabel()).toBe("Start")
     expect(isVisibleInHierarchy(findSceneObjectByName("HandTarget"))).toBe(false)
     expect(isVisibleInHierarchy(findSceneObjectByName("HudHost"))).toBe(false)

@@ -25,6 +25,7 @@ I'm kneeling next to a CPR training mannequin on the floor with my hands on its 
 - Chest pad (the stand-in input): an invisible-ish 22 x 18 cm pinch target over the chest, with a faint outline (default).
 - Compression count: large light text "12 / 30", about 12 cm above the chest, tilted to face the user (default).
 - Cycle timer: small text "1:24" next to the count, counting the 2-minute rescuer cycle (default).
+- Setting (learner's choice): poolside, as if a swimmer has just been pulled out of the water. A tiled pool deck under the mat, the pool edge with a strip of water about 1.5 m beyond the mannequin on the side away from the user, and a red-and-white lifebuoy on the deck past its feet. Kept low on the floor and away from the chest so it doesn't compete with the target; light colours so it reads on the additive display.
 - Step card: a small panel about 25 cm wide, standing next to the mannequin's head (on the user's left), showing the current step and one big button (default).
 - Start / Reset: one big button on the step card. Nothing else floats in the air.
 

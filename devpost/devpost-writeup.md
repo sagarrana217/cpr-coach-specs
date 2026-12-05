@@ -8,7 +8,7 @@
 CPR is a skill most people learn once and then forget. The part that slips first is the rhythm, and when you practice, your hands are busy and your eyes need to be on the chest, not on a phone propped up somewhere. That seemed like a good fit for glasses.
 
 ## What it does
-CPR Coach is a practice Lens for SPECS. A life-size training mannequin lies on a mat on the floor in front of you.
+CPR Coach is a practice Lens for SPECS, set poolside: a life-size training mannequin lies on a mat on a tiled pool deck in front of you, as if a swimmer has just been pulled from the water, with the pool edge behind it and a lifebuoy by its feet.
 
 - A small step card stands next to the mannequin's head and shows one step at a time: start, check for a response and call for help, compressions, two breaths, and so on.
 - During compressions, a green target sits on the lower half of the breastbone, where your hands go. A ring around it pulses at 110 beats a minute with a soft click.
@@ -24,7 +24,7 @@ It draws in the world and leaves your body free. During CPR both hands are locke
 ## How we built it
 - Planned with the Devpost Learn skill pack (`plan-lens`), which produced `devpost/design-brief.md`: the one spatial moment, where each element sits and at what size, what shows when, and five done criteria that can be checked in the preview.
 - Built in Lens Studio 5.25 from the SPECS Base Template by Snap's CLAD agents in Claude Code, working through the Lens Studio MCP, with InteractionKit and UIKit for all interaction.
-- CLAD planned the build, generated the meshes (mannequin, mat, hand target, beat ring, pad outline) and the sounds (beat click, chime, button click) locally, and wrote eight TypeScript scripts: a main flow, a beat controller, audio, shared state, and three UIKit UI modules (the step card, the count above the chest, and the chest pad). It wired the scene through the Lens Studio MCP and checked its work with preview captures and simulated pinches.
+- CLAD planned the build, generated the meshes (mannequin, mat, hand target, beat ring, pad outline, and later a code-built pool deck, pool edge with water, and lifebuoy) and the sounds (beat click, chime, button click) locally, and wrote eight TypeScript scripts: a main flow, a beat controller, audio, shared state, and three UIKit UI modules (the step card, the count above the chest, and the chest pad). It wired the scene through the Lens Studio MCP and checked its work with preview captures and simulated pinches.
 - Along the way it caught and fixed real bugs: a startup crash in the step card, a chest pad that rendered as an opaque white card and hid the target, and an on-beat glow that wasn't connected to the visible mesh.
 - LEAF scenarios were written for all five done criteria and run in the preview. All five pass (the beat measured 109.9 a minute). The 2-minute swap prompt was checked by hand.
 

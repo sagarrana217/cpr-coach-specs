@@ -74,7 +74,7 @@ export const DISCLAIMER_TEXT =
 /** Step-card copy per step. Icon names match Assets/Icons/<name>.png. */
 export const STEP_COPY: { [K in CprStep]: StepCopy } = {
     start: {
-        title: "CPR Coach",
+        title: "CPR Coach - poolside practice",
         body: DISCLAIMER_TEXT,
         primaryLabel: "Start",
         primaryIcon: "play_arrow",
