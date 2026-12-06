@@ -50,4 +50,4 @@ Lens Studio, SPECS, CLAD, Lens Studio MCP, InteractionKit, UIKit, LEAF, TypeScri
 
 ## Links
 - Repo: https://github.com/sagarrana217/cpr-coach-specs
-- Video: [YouTube URL, after you approve the upload]
+- Video: https://youtu.be/ofF1dehRw-k
