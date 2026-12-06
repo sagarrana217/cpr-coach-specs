@@ -1,6 +1,6 @@
-# CPR Coach
+# Lifeguard CPR Coach - SPECS Lens for Poolside CPR Practice
 
-**Tagline:** A SPECS Lens that puts the CPR rhythm, hand position and next step on the mannequin itself, so your hands stay on the chest and your eyes stay on the patient.
+**Tagline:** Practice CPR on a life-size mannequin by the pool: the beat, hand target and next step sit on the body, so your hands stay on the chest and your eyes on the patient.
 
 ## Inspiration
 CPR is a skill most people learn once and then forget. The part that slips first is the rhythm, and when you practice, your hands are busy and your eyes need to be on the chest, not on a phone propped up somewhere. That seemed like a good fit for glasses.

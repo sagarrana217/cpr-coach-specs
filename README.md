@@ -1,4 +1,4 @@
-# CPR Coach
+# Lifeguard CPR Coach - SPECS Lens for Poolside CPR Practice
 
 A Lens for Snap SPECS glasses that coaches CPR practice on a training mannequin, set poolside as if a swimmer has just been pulled from the water. The hand-position target, a 110 bpm beat and a compression count sit on the mannequin's chest. The next step ("Give 2 breaths", "Swap rescuers") appears on one small card next to its head. Your hands stay on the chest and your eyes stay on the patient.
 
