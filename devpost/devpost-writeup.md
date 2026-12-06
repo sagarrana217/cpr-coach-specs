@@ -1,4 +1,4 @@
-# Lifeguard CPR Coach - SPECS Lens for Poolside CPR Practice
+# Lifeguard CPR Coach - Save lives with SPECS Lens
 
 **Tagline:** Practice CPR on a life-size mannequin by the pool: the beat, hand target and next step sit on the body, so your hands stay on the chest and your eyes on the patient.
 
